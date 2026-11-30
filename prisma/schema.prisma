@@ -108,8 +108,8 @@ model ConnectedAccount {
   connectedAt   DateTime @default(now())
   lastSyncedAt  DateTime?
 
-  user    User        @relation("UserConnectedAccounts", fields: [userId], references: [id], onDelete: Cascade)
-  profile UserProfile @relation(fields: [userId], references: [userId], onDelete: Cascade)
+ user    User        @relation("UserConnectedAccounts", fields: [userId], references: [id], onDelete: Cascade, map: "ConnectedAccount_userId_fkey")
+profile UserProfile @relation(fields: [userId], references: [userId], onDelete: Cascade, map: "ConnectedAccount_profile_userId_fkey")
 
   @@unique([userId, provider])
   @@index([userId])
