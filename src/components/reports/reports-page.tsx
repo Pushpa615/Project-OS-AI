@@ -136,13 +136,21 @@ export function ReportsPage({ userId, projectId: initialProjectId }: { userId: s
     }
   }
 
-  useEffect(() => {
+ useEffect(() => {
+  const timer = setTimeout(() => {
     fetchProjects()
-  }, [userId])
+  }, 0)
 
-  useEffect(() => {
+  return () => clearTimeout(timer)
+}, [userId])
+
+useEffect(() => {
+  const timer = setTimeout(() => {
     fetchReports(initialProjectId)
-  }, [userId, initialProjectId])
+  }, 0)
+
+  return () => clearTimeout(timer)
+}, [userId, initialProjectId])
 
   // Generate report
   async function generateReport(projectId: string) {

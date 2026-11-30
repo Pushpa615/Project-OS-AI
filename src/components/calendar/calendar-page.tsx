@@ -166,13 +166,20 @@ export function CalendarPage({ userId, projectId }: CalendarPageProps) {
   }, [projectId, eventProjectId])
 
   useEffect(() => {
+  const timer = setTimeout(() => {
     fetchEvents()
-  }, [fetchEvents])
+  }, 0)
 
-  useEffect(() => {
+  return () => clearTimeout(timer)
+}, [fetchEvents])
+
+useEffect(() => {
+  const timer = setTimeout(() => {
     fetchUserProjects()
-  }, [fetchUserProjects])
+  }, 0)
 
+  return () => clearTimeout(timer)
+}, [fetchUserProjects])
   const openNewEventDialog = useCallback(
     (date?: Date) => {
       setDialogDate(date ? format(date, 'yyyy-MM-dd') : format(new Date(), 'yyyy-MM-dd'))

@@ -126,12 +126,20 @@ export function AnalyticsPage({ userId, projectId: initialProjectId }: { userId:
   }, [userId, selectedProjectId])
 
   useEffect(() => {
+  const timer = setTimeout(() => {
     fetchProjects()
-  }, [fetchProjects])
+  }, 0)
 
-  useEffect(() => {
+  return () => clearTimeout(timer)
+}, [fetchProjects])
+
+ useEffect(() => {
+  const timer = setTimeout(() => {
     fetchAnalytics()
-  }, [fetchAnalytics])
+  }, 0)
+
+  return () => clearTimeout(timer)
+}, [fetchAnalytics])
 
   // Task status data for bar chart
   const taskStatusData = analytics

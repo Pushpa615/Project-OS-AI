@@ -111,9 +111,13 @@ export function NotificationsPage({ userId }: NotificationsPageProps) {
     }
   }, [userId, activeFilter])
 
-  useEffect(() => {
+ useEffect(() => {
+  const timer = setTimeout(() => {
     fetchNotifications()
-  }, [fetchNotifications])
+  }, 0)
+
+  return () => clearTimeout(timer)
+}, [fetchNotifications])
 
   const handleMarkAllRead = async () => {
     const unreadIds = notifications.filter((n) => !n.read).map((n) => n.id)

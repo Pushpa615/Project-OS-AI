@@ -111,9 +111,13 @@ export function IntegrationsPage({ userId }: { userId: string }) {
     }
   }
 
-  useEffect(() => {
+ useEffect(() => {
+  const timer = setTimeout(() => {
     fetchAccounts()
-  }, [userId])
+  }, 0)
+
+  return () => clearTimeout(timer)
+}, [userId])
 
   function isConnected(providerId: string): ConnectedAccount | undefined {
     return accounts.find((a) => a.provider === providerId)

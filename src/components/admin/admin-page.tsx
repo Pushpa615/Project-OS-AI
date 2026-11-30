@@ -137,9 +137,13 @@ export function AdminPage({ userId }: { userId: string }) {
     }
   }
 
-  useEffect(() => {
+useEffect(() => {
+  const timer = setTimeout(() => {
     fetchAdminData()
-  }, [userRole, userId])
+  }, 0)
+
+  return () => clearTimeout(timer)
+}, [userRole, userId])
 
   // Change user role via API
   async function handleChangeRole(targetUserId: string, newRole: string) {

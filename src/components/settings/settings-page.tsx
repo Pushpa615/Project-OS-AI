@@ -110,6 +110,18 @@ export function SettingsPage({ userId, userEmail }: { userId: string; userEmail?
   const [success, setSuccess] = useState<string | null>(null)
 
   // Fetch profile and notification prefs
+  function safeJSONParse(val: unknown, fallback: number[]): number[] {
+    if (Array.isArray(val)) return val
+    if (typeof val === 'string') {
+      try {
+        const parsed = JSON.parse(val)
+        return Array.isArray(parsed) ? parsed : fallback
+      } catch {
+        return fallback
+      }
+    }
+    return fallback
+  }
   useEffect(() => {
     async function fetchData() {
       try {
@@ -149,18 +161,7 @@ export function SettingsPage({ userId, userEmail }: { userId: string; userEmail?
     fetchData()
   }, [userId, userEmail])
 
-  function safeJSONParse(val: unknown, fallback: number[]): number[] {
-    if (Array.isArray(val)) return val
-    if (typeof val === 'string') {
-      try {
-        const parsed = JSON.parse(val)
-        return Array.isArray(parsed) ? parsed : fallback
-      } catch {
-        return fallback
-      }
-    }
-    return fallback
-  }
+  
 
   function clearMessages() {
     setError(null)

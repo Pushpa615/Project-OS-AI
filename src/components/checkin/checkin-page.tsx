@@ -99,8 +99,12 @@ export function CheckinPage({ userId, projectId }: CheckinPageProps) {
   }, [userId])
 
   useEffect(() => {
+  const timer = setTimeout(() => {
     fetchCheckins()
-  }, [fetchCheckins])
+  }, 0)
+
+  return () => clearTimeout(timer)
+}, [fetchCheckins])
 
   const todayCheckin = checkins.find((c) => c.date === today)
   const hasCheckedInToday = !!todayCheckin
